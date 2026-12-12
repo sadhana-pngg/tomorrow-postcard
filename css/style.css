@@ -1,0 +1,595 @@
+/* ==========================================================================
+   Direction A: Warm Paper and Ink — Base Variables & Typography
+   ========================================================================== */
+
+:root {
+  /* Color palette */
+  --color-paper: #F4EDE0;
+  --color-ink: #2B2A33;
+  --color-accent: #B5593C;       /* Terracotta accent */
+  --color-stamp-green: #6B7F5E;  /* Faded stamp green */
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-handwriting: 'Caveat', cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Page Container & Mobile-First Vertical Rhythm
+   ========================================================================== */
+
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+section {
+  padding-block: 3rem;
+}
+
+footer {
+  padding-block: 2.5rem 3.5rem;
+}
+
+@media (min-width: 640px) {
+  header,
+  main,
+  footer {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  section {
+    padding-block: 4.5rem;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 4.5vw, 3.1rem);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+
+li {
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Hero Section (#hero) & Action Buttons
+   ========================================================================== */
+
+#hero {
+  padding-block: 3.5rem 3rem;
+}
+
+#hero > p:first-of-type {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-stamp-green);
+  margin-bottom: 1rem;
+}
+
+#hero h1 {
+  max-width: 18ch;
+  margin-bottom: 1.25rem;
+}
+
+#hero > p:last-of-type {
+  font-size: 1.125rem;
+  max-width: 48ch;
+  margin-bottom: 1.75rem;
+}
+
+#hero a {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.9rem 1.4rem;
+  margin: 0 0 0.75rem 0;
+  border-radius: 4px;
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+#hero a:last-of-type {
+  margin-bottom: 0;
+}
+
+@media (min-width: 480px) {
+  #hero a {
+    display: inline-block;
+    width: auto;
+    margin: 0 0.75rem 0.75rem 0;
+  }
+}
+
+#hero a:first-of-type {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+#hero a:first-of-type:hover {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+#hero a:last-of-type {
+  background-color: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+#hero a:last-of-type:hover {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+#hero a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  #hero {
+    padding-block: 5.5rem 4.5rem;
+  }
+
+  #hero > p:last-of-type {
+    font-size: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   How It Works Section (#how-it-works)
+   ========================================================================== */
+
+#how-it-works h2 {
+  margin-bottom: 1.75rem;
+}
+
+#how-it-works ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+#how-it-works li {
+  max-width: none;
+  padding: 1.25rem;
+  background-color: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(43, 42, 51, 0.14);
+  border-top: 3px solid var(--color-stamp-green);
+  border-radius: 6px;
+}
+
+@media (min-width: 480px) {
+  #how-it-works li {
+    padding: 1.5rem;
+  }
+}
+
+#how-it-works h3 {
+  font-size: 1.25rem;
+  color: var(--color-accent);
+  margin-bottom: 0.6rem;
+}
+
+#how-it-works li p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  #how-it-works ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   Sample Postcard Section (#sample-postcard)
+   ========================================================================== */
+
+#sample-postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+#sample-postcard h2 {
+  margin-bottom: 0.25rem;
+}
+
+#sample-postcard article {
+  background-color: #FBF7EE;
+  border: 1px solid rgba(43, 42, 51, 0.16);
+  border-radius: 4px;
+  padding: 1.25rem;
+  box-shadow:
+    0 10px 24px rgba(43, 42, 51, 0.08),
+    0 2px 6px rgba(43, 42, 51, 0.05);
+}
+
+@media (min-width: 480px) {
+  #sample-postcard article {
+    padding: 1.5rem;
+  }
+}
+
+#sample-postcard article h3 {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-stamp-green);
+  margin-bottom: 1rem;
+}
+
+/* Front card: CSS-only quiet rooftop illustration */
+article[aria-label="Postcard front"] figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+article[aria-label="Postcard front"] figure::before {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  border: 1px solid rgba(43, 42, 51, 0.12);
+  background:
+    radial-gradient(circle at 74% 26%, rgba(251, 247, 238, 0.95) 0%, rgba(181, 89, 60, 0.3) 26%, transparent 56%),
+    linear-gradient(171deg, transparent 56%, rgba(107, 127, 94, 0.42) 56.5%, rgba(107, 127, 94, 0.55) 100%),
+    linear-gradient(186deg, transparent 71%, rgba(181, 89, 60, 0.52) 71.5%, rgba(43, 42, 51, 0.78) 94%),
+    linear-gradient(180deg, #E8DAC3 0%, #F4EDE0 58%, #E6D4BC 100%);
+}
+
+article[aria-label="Postcard front"] figcaption {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: rgba(43, 42, 51, 0.78);
+}
+
+/* Back card: handwritten message, stamp box, and ruled address lines */
+.postcard-message {
+  font-family: var(--font-handwriting);
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+.postcard-message p:last-child {
+  margin-bottom: 0;
+}
+
+.postcard-meta {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(43, 42, 51, 0.18);
+  overflow-wrap: anywhere;
+}
+
+.postcard-meta::before {
+  content: "POST";
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 4.25rem;
+  margin-left: auto;
+  margin-right: 4px;
+  margin-bottom: 1rem;
+  border: 2px dashed var(--color-stamp-green);
+  outline: 1px solid rgba(107, 127, 94, 0.45);
+  outline-offset: 3px;
+  background-color: rgba(107, 127, 94, 0.1);
+  color: var(--color-stamp-green);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.postcard-meta p:first-of-type {
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-stamp-green);
+  margin-bottom: 0.9rem;
+}
+
+.postcard-meta p:not(:first-of-type) {
+  font-size: 0.9rem;
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(43, 42, 51, 0.28);
+}
+
+.postcard-meta p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 560px) {
+  article[aria-label="Postcard back"] {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    column-gap: 1.25rem;
+    align-content: start;
+  }
+
+  article[aria-label="Postcard back"] h3 {
+    grid-column: 1 / -1;
+  }
+
+  .postcard-message {
+    padding-right: 1rem;
+    border-right: 1px solid rgba(43, 42, 51, 0.18);
+  }
+
+  .postcard-meta {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@media (min-width: 860px) {
+  #sample-postcard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  #sample-postcard h2 {
+    grid-column: 1 / -1;
+  }
+
+  article[aria-label="Postcard front"] {
+    transform: rotate(-1.2deg);
+  }
+
+  article[aria-label="Postcard back"] {
+    transform: rotate(1deg);
+  }
+}
+
+/* ==========================================================================
+   Mini Demo Section (#mini-demo)
+   ========================================================================== */
+
+#demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 38rem;
+}
+
+#demo-form label {
+  font-weight: 600;
+}
+
+#demo-message {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background-color: #FBF7EE;
+  border: 1px solid rgba(43, 42, 51, 0.24);
+  border-radius: 4px;
+  resize: vertical;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#demo-message:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+#char-count {
+  font-size: 0.875rem;
+  color: rgba(43, 42, 51, 0.72);
+  margin-bottom: 0.25rem;
+}
+
+#arrival-readout {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-stamp-green);
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Waitlist Section (#waitlist)
+   ========================================================================== */
+
+#waitlist-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+}
+
+#waitlist-form label {
+  font-weight: 600;
+}
+
+#waitlist-email {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.85rem 1rem;
+  background-color: #FBF7EE;
+  border: 1.5px solid rgba(43, 42, 51, 0.25);
+  border-radius: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s ease;
+}
+
+#waitlist-email:hover {
+  border-color: var(--color-ink);
+}
+
+#waitlist-email:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+}
+
+#waitlist-form button {
+  min-height: 48px;
+  padding: 0.85rem 1.5rem;
+  background-color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  border-radius: 4px;
+  color: var(--color-paper);
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#waitlist-form button:hover {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+#waitlist-form button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+#waitlist-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#waitlist-status {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#waitlist-status:empty {
+  display: none;
+}
+
+#waitlist-status.is-success {
+  color: var(--color-stamp-green);
+}
+
+#waitlist-status.is-error {
+  color: var(--color-accent);
+}
+
+@media (min-width: 560px) {
+  #waitlist-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  #waitlist-form label,
+  #waitlist-status {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal Animation (Progressive Enhancement + Reduced Motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.reveal-hidden {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.reveal-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
