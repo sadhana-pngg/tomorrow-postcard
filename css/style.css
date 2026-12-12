@@ -593,3 +593,73 @@ article[aria-label="Postcard front"] figcaption {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   404 Page (404.html)
+   ========================================================================== */
+
+.not-found-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.not-found-card {
+  max-width: 38rem;
+  margin-block: 2rem;
+  padding: 1.75rem;
+  background-color: #FBF7EE;
+  border: 1px solid rgba(43, 42, 51, 0.16);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 4px;
+  box-shadow:
+    0 10px 24px rgba(43, 42, 51, 0.08),
+    0 2px 6px rgba(43, 42, 51, 0.05);
+}
+
+.not-found-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-stamp-green);
+  margin-bottom: 0.85rem;
+}
+
+.not-found-link {
+  display: inline-block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.9rem 1.4rem;
+  margin-top: 0.75rem;
+  background-color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  border-radius: 4px;
+  color: var(--color-paper);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.not-found-link:hover {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.not-found-link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 480px) {
+  .not-found-card {
+    padding: 2.25rem;
+  }
+
+  .not-found-link {
+    width: auto;
+  }
+}
