@@ -1,4 +1,151 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const THEME_STORAGE_KEY = 'tomorrow-postcard-theme';
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const lampToggle = document.getElementById('lamp-toggle');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function getActiveTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (_error) {
+      // Ignore storage errors in restricted browsing modes
+    }
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#19171B' : '#F4EDE0');
+    }
+
+    if (lampToggle) {
+      const isDark = theme === 'dark';
+      lampToggle.setAttribute('aria-pressed', String(isDark));
+      lampToggle.setAttribute(
+        'aria-label',
+        isDark ? 'Pull lamp cord to switch to light mode' : 'Pull lamp cord to switch to dark mode'
+      );
+    }
+  }
+
+  function toggleTheme() {
+    applyTheme(getActiveTheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  applyTheme(getActiveTheme());
+
+  if (lampToggle) {
+    const PULL_THRESHOLD = 18;
+    const DRAG_INTENT_PX = 6;
+    let isDragging = false;
+    let startY = 0;
+    let maxDeltaY = 0;
+    let hasCrossedThreshold = false;
+    let suppressNextClick = false;
+    let quickPullTimer = null;
+
+    function animateQuickPull() {
+      if (prefersReducedMotion) {
+        return;
+      }
+
+      if (quickPullTimer) {
+        clearTimeout(quickPullTimer);
+      }
+
+      lampToggle.style.setProperty('--pull-offset', '22px');
+      quickPullTimer = setTimeout(() => {
+        lampToggle.style.removeProperty('--pull-offset');
+        quickPullTimer = null;
+      }, 150);
+    }
+
+    lampToggle.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) {
+        return;
+      }
+
+      if (quickPullTimer) {
+        clearTimeout(quickPullTimer);
+        quickPullTimer = null;
+      }
+
+      isDragging = true;
+      startY = event.clientY;
+      maxDeltaY = 0;
+      hasCrossedThreshold = false;
+      lampToggle.classList.add('is-dragging');
+
+      try {
+        lampToggle.setPointerCapture(event.pointerId);
+      } catch (_error) {
+        // Pointer capture is optional
+      }
+    });
+
+    lampToggle.addEventListener('pointermove', (event) => {
+      if (!isDragging) {
+        return;
+      }
+
+      const deltaY = Math.max(0, event.clientY - startY);
+      maxDeltaY = Math.max(maxDeltaY, deltaY);
+
+      const visualOffset = Math.min(42, deltaY * 0.7);
+      lampToggle.style.setProperty('--pull-offset', `${visualOffset}px`);
+
+      if (deltaY >= PULL_THRESHOLD) {
+        hasCrossedThreshold = true;
+        lampToggle.classList.add('is-armed');
+      } else {
+        hasCrossedThreshold = false;
+        lampToggle.classList.remove('is-armed');
+      }
+    });
+
+    function finishDrag(event) {
+      if (!isDragging) {
+        return;
+      }
+
+      isDragging = false;
+      lampToggle.classList.remove('is-dragging', 'is-armed');
+      lampToggle.style.removeProperty('--pull-offset');
+
+      if (maxDeltaY > DRAG_INTENT_PX) {
+        suppressNextClick = true;
+        setTimeout(() => {
+          suppressNextClick = false;
+        }, 0);
+
+        if (event.type === 'pointerup' && hasCrossedThreshold) {
+          toggleTheme();
+        }
+      }
+    }
+
+    lampToggle.addEventListener('pointerup', finishDrag);
+    lampToggle.addEventListener('pointercancel', finishDrag);
+
+    lampToggle.addEventListener('click', () => {
+      if (suppressNextClick) {
+        suppressNextClick = false;
+        return;
+      }
+
+      animateQuickPull();
+      toggleTheme();
+    });
+  }
+
   const messageInput = document.getElementById('demo-message');
   const charCount = document.getElementById('char-count');
   const arrivalReadout = document.getElementById('arrival-readout');
@@ -114,7 +261,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const revealTargets = document.querySelectorAll('main > section, #site-footer');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!prefersReducedMotion && 'IntersectionObserver' in window && revealTargets.length > 0) {
     const observer = new IntersectionObserver(

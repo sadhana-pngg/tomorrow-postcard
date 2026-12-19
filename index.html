@@ -24,11 +24,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      if (localStorage.getItem('tomorrow-postcard-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (_error) {}
+  </script>
 </head>
 <body>
 
   <!-- 1. Hero Section -->
   <header id="hero">
+    <button
+      type="button"
+      id="lamp-toggle"
+      class="lamp-toggle"
+      aria-label="Pull lamp cord to switch to dark mode"
+      aria-pressed="false"
+      title="Pull cord to switch theme"
+    >
+      <span class="lamp-cord" aria-hidden="true"></span>
+      <svg class="lamp-svg" viewBox="0 0 64 92" width="64" height="92" aria-hidden="true" focusable="false">
+        <ellipse class="lamp-glow" cx="32" cy="40" rx="28" ry="26" />
+        <rect class="lamp-socket" x="24" y="2" width="16" height="12" rx="2" />
+        <path class="lamp-socket-rim" d="M22 14h20" />
+        <path
+          class="lamp-glass"
+          d="M23 15c-6 5-9 12-9 20 0 10 8 18 18 18s18-8 18-18c0-8-3-15-9-20H23z"
+        />
+        <path class="lamp-filament" d="M27 25v11c0 3 2 5 5 5s5-2 5-5V25" fill="none" />
+        <line class="lamp-chain" x1="32" y1="53" x2="32" y2="75" />
+        <circle class="lamp-bead" cx="32" cy="79" r="5" />
+      </svg>
+      <span class="lamp-hint" aria-hidden="true">Pull</span>
+    </button>
+
     <p>Tomorrow Postcard</p>
     <h1>Write a postcard today. Receive it when you need it most.</h1>
     <p>A slow-delivery message sent from your present self to a future date of your choice.</p>

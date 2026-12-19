@@ -3,16 +3,77 @@
    ========================================================================== */
 
 :root {
-  /* Color palette */
+  /* Light mode palette (Direction A: Warm paper and ink) */
   --color-paper: #F4EDE0;
+  --color-card: #FBF7EE;
+  --color-card-soft: rgba(255, 255, 255, 0.42);
   --color-ink: #2B2A33;
+  --color-ink-muted: rgba(43, 42, 51, 0.76);
+  --color-border: rgba(43, 42, 51, 0.16);
+  --color-border-strong: rgba(43, 42, 51, 0.28);
   --color-accent: #B5593C;       /* Terracotta accent */
+  --color-accent-ink: #F4EDE0;
   --color-stamp-green: #6B7F5E;  /* Faded stamp green */
+  --color-stamp-bg: rgba(107, 127, 94, 0.1);
+  --color-stamp-outline: rgba(107, 127, 94, 0.45);
+  --color-shadow: rgba(43, 42, 51, 0.08);
+  --color-shadow-soft: rgba(43, 42, 51, 0.05);
+
+  /* Postcard illustration tones */
+  --color-sky-top: #E8DAC3;
+  --color-sky-mid: #F4EDE0;
+  --color-sky-bottom: #E6D4BC;
+  --color-sun-core: rgba(251, 247, 238, 0.95);
+  --color-sun-halo: rgba(181, 89, 60, 0.3);
+  --color-ridge-mid: rgba(107, 127, 94, 0.45);
+  --color-ridge-near: rgba(43, 42, 51, 0.78);
+
+  /* Hanging bulb tones */
+  --color-cord: #4A464D;
+  --color-socket: #5B5550;
+  --color-bulb-glass: #FBF7EE;
+  --color-bulb-stroke: #4A464D;
+  --color-bulb-filament: #B5593C;
+  --color-bulb-glow: transparent;
+  --color-bead: #B5593C;
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Lora', Georgia, serif;
   --font-handwriting: 'Caveat', cursive;
+}
+
+html[data-theme="dark"] {
+  --color-paper: #19171B;
+  --color-card: #242128;
+  --color-card-soft: rgba(255, 248, 236, 0.04);
+  --color-ink: #EFE6D5;
+  --color-ink-muted: rgba(239, 230, 213, 0.74);
+  --color-border: rgba(239, 230, 213, 0.16);
+  --color-border-strong: rgba(239, 230, 213, 0.3);
+  --color-accent: #D97B59;
+  --color-accent-ink: #19171B;
+  --color-stamp-green: #9AB489;
+  --color-stamp-bg: rgba(154, 180, 137, 0.12);
+  --color-stamp-outline: rgba(154, 180, 137, 0.45);
+  --color-shadow: rgba(0, 0, 0, 0.45);
+  --color-shadow-soft: rgba(0, 0, 0, 0.28);
+
+  --color-sky-top: #211E27;
+  --color-sky-mid: #2C2733;
+  --color-sky-bottom: #3B3036;
+  --color-sun-core: rgba(247, 213, 126, 0.85);
+  --color-sun-halo: rgba(217, 123, 89, 0.26);
+  --color-ridge-mid: rgba(107, 127, 94, 0.38);
+  --color-ridge-near: rgba(20, 18, 24, 0.9);
+
+  --color-cord: #C9BFA9;
+  --color-socket: #8E8273;
+  --color-bulb-glass: #F7D57E;
+  --color-bulb-stroke: #F3C45B;
+  --color-bulb-filament: #FFF7DA;
+  --color-bulb-glow: rgba(247, 213, 126, 0.36);
+  --color-bead: #D97B59;
 }
 
 *,
@@ -30,6 +91,12 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
 }
 
 /* ==========================================================================
@@ -117,20 +184,159 @@ button {
 }
 
 /* ==========================================================================
-   Hero Section (#hero) & Action Buttons
+   Hero Section (#hero), Hanging Bulb Toggle & Action Buttons
    ========================================================================== */
 
 #hero {
-  padding-block: 3.5rem 3rem;
+  position: relative;
+  padding-block: 4rem 3rem;
 }
 
 #hero > p:first-of-type {
+  padding-right: 4.75rem;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-stamp-green);
   margin-bottom: 1rem;
+}
+
+.lamp-toggle {
+  position: absolute;
+  top: 0;
+  right: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.25rem 0.35rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0 0 8px 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lamp-toggle.is-dragging {
+  cursor: grabbing;
+}
+
+.lamp-cord {
+  display: block;
+  width: 2px;
+  height: calc(18px + var(--pull-offset, 0px));
+  background-color: var(--color-cord);
+  transition: height 0.38s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.35s ease;
+}
+
+.lamp-toggle.is-dragging .lamp-cord {
+  transition: none;
+}
+
+.lamp-svg {
+  display: block;
+  overflow: visible;
+  transform-origin: top center;
+  transition: transform 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.lamp-toggle:hover .lamp-svg {
+  transform: rotate(2deg);
+}
+
+.lamp-toggle.is-armed .lamp-svg {
+  transform: scale(1.03);
+}
+
+.lamp-glow {
+  fill: var(--color-bulb-glow);
+  filter: blur(8px);
+  transition: fill 0.35s ease;
+}
+
+.lamp-socket {
+  fill: var(--color-socket);
+  transition: fill 0.35s ease;
+}
+
+.lamp-socket-rim {
+  stroke: var(--color-cord);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.lamp-glass {
+  fill: var(--color-bulb-glass);
+  stroke: var(--color-bulb-stroke);
+  stroke-width: 2;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+.lamp-filament {
+  stroke: var(--color-bulb-filament);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.35s ease;
+}
+
+.lamp-chain {
+  stroke: var(--color-cord);
+  stroke-width: 1.75;
+  stroke-dasharray: 2 2;
+}
+
+.lamp-bead {
+  fill: var(--color-bead);
+  stroke: var(--color-paper);
+  stroke-width: 1.5;
+  transition: transform 0.15s ease, fill 0.35s ease;
+  transform-origin: 32px 79px;
+}
+
+.lamp-toggle:hover .lamp-bead,
+.lamp-toggle.is-armed .lamp-bead {
+  transform: scale(1.18);
+}
+
+.lamp-hint {
+  margin-top: 0.15rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.lamp-toggle:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media (min-width: 640px) {
+  .lamp-toggle {
+    right: 2rem;
+  }
+
+  .lamp-cord {
+    height: calc(28px + var(--pull-offset, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-cord,
+  .lamp-svg,
+  .lamp-bead {
+    transition: none;
+  }
+
+  .lamp-toggle:hover .lamp-svg {
+    transform: none;
+  }
 }
 
 #hero h1 {
@@ -174,7 +380,7 @@ button {
 #hero a:first-of-type {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-paper);
+  color: var(--color-accent-ink);
 }
 
 #hero a:first-of-type:hover {
@@ -229,8 +435,8 @@ button {
 #how-it-works li {
   max-width: none;
   padding: 1.25rem;
-  background-color: rgba(255, 255, 255, 0.42);
-  border: 1px solid rgba(43, 42, 51, 0.14);
+  background-color: var(--color-card-soft);
+  border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-stamp-green);
   border-radius: 6px;
 }
@@ -273,13 +479,13 @@ button {
 }
 
 #sample-postcard article {
-  background-color: #FBF7EE;
-  border: 1px solid rgba(43, 42, 51, 0.16);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   padding: 1.25rem;
   box-shadow:
-    0 10px 24px rgba(43, 42, 51, 0.08),
-    0 2px 6px rgba(43, 42, 51, 0.05);
+    0 10px 24px var(--color-shadow),
+    0 2px 6px var(--color-shadow-soft);
 }
 
 @media (min-width: 480px) {
@@ -312,18 +518,18 @@ article[aria-label="Postcard front"] figure::before {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 2px;
-  border: 1px solid rgba(43, 42, 51, 0.12);
+  border: 1px solid var(--color-border);
   background:
-    radial-gradient(circle at 74% 26%, rgba(251, 247, 238, 0.95) 0%, rgba(181, 89, 60, 0.3) 26%, transparent 56%),
-    linear-gradient(171deg, transparent 56%, rgba(107, 127, 94, 0.42) 56.5%, rgba(107, 127, 94, 0.55) 100%),
-    linear-gradient(186deg, transparent 71%, rgba(181, 89, 60, 0.52) 71.5%, rgba(43, 42, 51, 0.78) 94%),
-    linear-gradient(180deg, #E8DAC3 0%, #F4EDE0 58%, #E6D4BC 100%);
+    radial-gradient(circle at 74% 26%, var(--color-sun-core) 0%, var(--color-sun-halo) 26%, transparent 56%),
+    linear-gradient(171deg, transparent 56%, var(--color-ridge-mid) 56.5%, var(--color-ridge-mid) 100%),
+    linear-gradient(186deg, transparent 71%, var(--color-sun-halo) 71.5%, var(--color-ridge-near) 94%),
+    linear-gradient(180deg, var(--color-sky-top) 0%, var(--color-sky-mid) 58%, var(--color-sky-bottom) 100%);
 }
 
 article[aria-label="Postcard front"] figcaption {
   font-size: 0.875rem;
   font-style: italic;
-  color: rgba(43, 42, 51, 0.78);
+  color: var(--color-ink-muted);
 }
 
 /* Back card: handwritten message, stamp box, and ruled address lines */
@@ -340,7 +546,7 @@ article[aria-label="Postcard front"] figcaption {
 .postcard-meta {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(43, 42, 51, 0.18);
+  border-top: 1px solid var(--color-border);
   overflow-wrap: anywhere;
 }
 
@@ -354,9 +560,9 @@ article[aria-label="Postcard front"] figcaption {
   margin-right: 4px;
   margin-bottom: 1rem;
   border: 2px dashed var(--color-stamp-green);
-  outline: 1px solid rgba(107, 127, 94, 0.45);
+  outline: 1px solid var(--color-stamp-outline);
   outline-offset: 3px;
-  background-color: rgba(107, 127, 94, 0.1);
+  background-color: var(--color-stamp-bg);
   color: var(--color-stamp-green);
   font-family: var(--font-display);
   font-size: 0.65rem;
@@ -376,7 +582,7 @@ article[aria-label="Postcard front"] figcaption {
   font-size: 0.9rem;
   padding-bottom: 0.3rem;
   margin-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(43, 42, 51, 0.28);
+  border-bottom: 1px solid var(--color-border-strong);
 }
 
 .postcard-meta p:last-child {
@@ -397,7 +603,7 @@ article[aria-label="Postcard front"] figcaption {
 
   .postcard-message {
     padding-right: 1rem;
-    border-right: 1px solid rgba(43, 42, 51, 0.18);
+    border-right: 1px solid var(--color-border);
   }
 
   .postcard-meta {
@@ -445,8 +651,8 @@ article[aria-label="Postcard front"] figcaption {
 #demo-message {
   width: 100%;
   padding: 0.9rem 1rem;
-  background-color: #FBF7EE;
-  border: 1px solid rgba(43, 42, 51, 0.24);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border-strong);
   border-radius: 4px;
   resize: vertical;
   -webkit-appearance: none;
@@ -460,7 +666,7 @@ article[aria-label="Postcard front"] figcaption {
 
 #char-count {
   font-size: 0.875rem;
-  color: rgba(43, 42, 51, 0.72);
+  color: var(--color-ink-muted);
   margin-bottom: 0.25rem;
 }
 
@@ -491,8 +697,8 @@ article[aria-label="Postcard front"] figcaption {
   width: 100%;
   min-height: 48px;
   padding: 0.85rem 1rem;
-  background-color: #FBF7EE;
-  border: 1.5px solid rgba(43, 42, 51, 0.25);
+  background-color: var(--color-card);
+  border: 1.5px solid var(--color-border-strong);
   border-radius: 4px;
   -webkit-appearance: none;
   appearance: none;
@@ -515,7 +721,7 @@ article[aria-label="Postcard front"] figcaption {
   background-color: var(--color-accent);
   border: 1.5px solid var(--color-accent);
   border-radius: 4px;
-  color: var(--color-paper);
+  color: var(--color-accent-ink);
   font-weight: 600;
   cursor: pointer;
   -webkit-appearance: none;
@@ -609,13 +815,13 @@ article[aria-label="Postcard front"] figcaption {
   max-width: 38rem;
   margin-block: 2rem;
   padding: 1.75rem;
-  background-color: #FBF7EE;
-  border: 1px solid rgba(43, 42, 51, 0.16);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-accent);
   border-radius: 4px;
   box-shadow:
-    0 10px 24px rgba(43, 42, 51, 0.08),
-    0 2px 6px rgba(43, 42, 51, 0.05);
+    0 10px 24px var(--color-shadow),
+    0 2px 6px var(--color-shadow-soft);
 }
 
 .not-found-eyebrow {
@@ -636,7 +842,7 @@ article[aria-label="Postcard front"] figcaption {
   background-color: var(--color-accent);
   border: 1.5px solid var(--color-accent);
   border-radius: 4px;
-  color: var(--color-paper);
+  color: var(--color-accent-ink);
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
